@@ -79,7 +79,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     continue;
                 };
 
-                match <SqliteStore as AddressBookStore<VerifyingKey, NodeInfo>>::remove_older_than(
+                match <SqliteStore as AddressBookStore<VerifyingKey, NodeInfo>>::remove_older_than_tx(
                     &store,
                     REMOVE_OLDER_THAN,
                 )
