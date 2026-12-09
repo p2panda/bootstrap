@@ -15,6 +15,8 @@ use tokio::signal;
 use keystore::KeyStore;
 use tracing::{error, info};
 
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 /// Automatically remove node info which is older than one day.
 const REMOVE_OLDER_THAN: Duration = Duration::from_secs(60 * 60 * 24);
 
@@ -112,6 +114,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ⠀⠀⠀⠀⠉⠁⠀⠀⠀⠉⠁			⠀⠀⠀⠀⠀
         "#
     );
+
+    info!("version:");
+    info!("\t{}", VERSION);
 
     info!("node id:");
     info!("\t{}", verifying_key);
